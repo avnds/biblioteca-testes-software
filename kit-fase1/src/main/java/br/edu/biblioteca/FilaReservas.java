@@ -15,7 +15,7 @@ public class FilaReservas {
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("Visitantes nao podem reservar.");
         }
-        if (professores.contains(usuario) || alunos.contains(usuario)) {
+        if (buscarPosicao(usuario) != 0) {
             throw new IllegalStateException("Usuario ja possui reserva.");
         }
         if (tamanho() >= CAPACIDADE_MAXIMA) {
@@ -33,6 +33,10 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
+        return buscarPosicao(usuario);
+    }
+
+    private int buscarPosicao(String usuario) {
         int posicao = 1;
         for (String professor : professores) {
             if (professor.equals(usuario)) {
