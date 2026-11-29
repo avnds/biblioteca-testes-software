@@ -12,6 +12,10 @@ public class FilaReservas {
     private final Deque<String> alunos = new ArrayDeque<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        validarUsuario(usuario);
+        if (tipo == null) {
+            throw new IllegalArgumentException("Tipo de usuario obrigatorio.");
+        }
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("Visitantes nao podem reservar.");
         }
@@ -33,6 +37,7 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
+        validarUsuario(usuario);
         return buscarPosicao(usuario);
     }
 
@@ -54,6 +59,7 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
+        validarUsuario(usuario);
         return professores.remove(usuario) || alunos.remove(usuario);
     }
 
@@ -62,5 +68,11 @@ public class FilaReservas {
             return Optional.of(professores.removeFirst());
         }
         return Optional.ofNullable(alunos.pollFirst());
+    }
+
+    private void validarUsuario(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("Usuario obrigatorio.");
+        }
     }
 }
