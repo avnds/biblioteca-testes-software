@@ -6,6 +6,8 @@ import java.util.Optional;
 
 public class FilaReservas {
 
+    private static final int CAPACIDADE_MAXIMA = 5;
+
     private final Deque<String> professores = new ArrayDeque<>();
     private final Deque<String> alunos = new ArrayDeque<>();
 
@@ -15,6 +17,9 @@ public class FilaReservas {
         }
         if (professores.contains(usuario) || alunos.contains(usuario)) {
             throw new IllegalStateException("Usuario ja possui reserva.");
+        }
+        if (tamanho() >= CAPACIDADE_MAXIMA) {
+            throw new IllegalStateException("Fila de reservas cheia.");
         }
         if (tipo == TipoUsuario.PROFESSOR) {
             professores.addLast(usuario);
