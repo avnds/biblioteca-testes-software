@@ -132,8 +132,36 @@ forçar a aprovação dos testes.
 O código-fonte original de RegrasBiblioteca
 foi preservado.
 
-## 6. Uso de IA na fase 3
+## 6. Uso de IA na fase 3 — TDD
 
-Esta seção deverá ser atualizada pelo responsável
-pela implementação da fase 3, conforme as atividades
-efetivamente realizadas.
+### 6.1. Solicitações realizadas
+
+O ChatGPT foi usado para interpretar as regras R1 a R8
+do enunciado, planejar os ciclos de TDD e implementar
+e verificar cada ciclo de FilaReservas.
+
+### 6.2. Sugestões aproveitadas
+
+Foram aproveitados os testes JUnit 5, a implementação
+com filas separadas para professores e alunos e a
+busca compartilhada entre a consulta de posição e
+a verificação de duplicidade. Os testes de entradas
+inválidas foram parametrizados por operação.
+
+### 6.3. Verificação e ajustes
+
+Cada teste novo foi executado antes da implementação.
+Os commits red contêm apenas os testes e os commits
+green contêm a implementação correspondente. A busca
+compartilhada foi registrada em um commit refactor
+após a consulta de posição.
+
+Na primeira tentativa do green da regra de visitantes,
+a edição não foi aplicada ao arquivo. A alteração foi
+corrigida e os testes foram executados novamente
+antes do commit.
+
+A execução completa pelo Maven teve 96 testes.
+Os 21 casos de FilaReservas passaram. As 26 falhas
+já registradas nos testes de RegrasBiblioteca foram
+reproduzidas, sem erros de execução.
