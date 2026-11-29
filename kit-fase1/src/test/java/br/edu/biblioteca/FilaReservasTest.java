@@ -29,4 +29,19 @@ class FilaReservasTest {
         assertEquals(0, fila.tamanho());
         assertEquals(Optional.empty(), fila.proximo());
     }
+
+    @Test
+    void devePriorizarProfessoresNaOrdemDeChegada() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Carlos", TipoUsuario.PROFESSOR);
+        fila.reservar("Bruno", TipoUsuario.ALUNO);
+        fila.reservar("Daniela", TipoUsuario.PROFESSOR);
+
+        assertEquals(4, fila.tamanho());
+        assertEquals(Optional.of("Carlos"), fila.proximo());
+        assertEquals(Optional.of("Daniela"), fila.proximo());
+        assertEquals(Optional.of("Ana"), fila.proximo());
+        assertEquals(Optional.of("Bruno"), fila.proximo());
+    }
 }
