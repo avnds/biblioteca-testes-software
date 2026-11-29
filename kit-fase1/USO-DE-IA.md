@@ -83,7 +83,57 @@ A avaliação foi conduzida pela interface
 pública disponibilizada, conforme a abordagem
 de testes de caixa-preta.
 
-## 5. Atualizações futuras
 
-Este documento deverá ser atualizado caso
-a IA seja utilizada nas fases 2 ou 3 do projeto.
+## 5. Uso de IA na fase 2 — Caixa-branca
+
+### 5.1. Solicitações realizadas
+
+O ChatGPT foi utilizado para auxiliar nas seguintes atividades:
+
+- Interpretação dos requisitos da fase 2.
+- Análise dos relatórios de cobertura do JaCoCo.
+- Identificação do ramo não exercitado em podeEmprestar.
+- Elaboração do teste complementar CB-01.
+- Construção dos grafos de fluxo de controle.
+- Cálculo da complexidade ciclomática pelas três fórmulas.
+- Seleção dos caminhos linearmente independentes.
+- Associação dos caminhos aos testes existentes.
+- Elaboração e revisão da documentação.
+- Orientação sobre commits e branches.
+
+### 5.2. Sugestões aproveitadas
+
+Foram aproveitados o teste complementar, os grafos
+em Mermaid, os cálculos de complexidade ciclomática,
+as tabelas de caminhos e a estrutura da documentação.
+
+### 5.3. Verificação e ajustes
+
+Os testes foram executados localmente com Maven.
+
+A hipótese sobre o ramo não coberto foi confirmada
+pela execução do novo teste e pelo relatório do JaCoCo.
+
+A complexidade ciclomática foi calculada conforme
+a convenção estabelecida pelo professor, sem contar
+separadamente os operadores && e ||.
+
+Foi observada uma diferença entre as contagens
+de instruções e linhas dos relatórios inicial e final.
+A causa não foi determinada e a ressalva foi
+registrada em CAIXA-BRANCA.md.
+
+O Git confirmou que apenas o arquivo de testes
+foi alterado durante a complementação da cobertura.
+
+Nenhum resultado esperado foi modificado para
+forçar a aprovação dos testes.
+
+O código-fonte original de RegrasBiblioteca
+foi preservado.
+
+## 6. Uso de IA na fase 3
+
+Esta seção deverá ser atualizada pelo responsável
+pela implementação da fase 3, conforme as atividades
+efetivamente realizadas.

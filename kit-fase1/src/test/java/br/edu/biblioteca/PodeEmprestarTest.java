@@ -95,4 +95,10 @@ class PodeEmprestarTest {
                 IllegalArgumentException.class,
                 () -> regras.podeEmprestar(null, 0, 0, false));
     }
+
+    @Test
+    void deveImpedirEmprestimoComMultaElevadaEAtraso() {
+        assertFalse(regras.podeEmprestar(
+                TipoUsuario.ALUNO, 0, 1000, true));
+    }
 }

@@ -1,5 +1,34 @@
 
-# Relatório de Defeitos — Fase 1
+# Relatório de Defeitos — Fases 1 e 2
+
+
+## Identificação da fase de descoberta
+
+Todos os defeitos registrados de DEF-001 a DEF-018
+foram identificados na fase 1, por testes de caixa-preta.
+
+## Resultados da fase 2 — Caixa-branca
+
+- Defeitos anteriormente registrados: 18.
+- Novos defeitos identificados: 0.
+- Testes executados: 75.
+- Testes aprovados: 49.
+- Testes reprovados: 26.
+- Cobertura de instruções: 100%.
+- Cobertura de ramos: 100%.
+
+O novo teste de caixa-branca CB-01 foi aprovado.
+As falhas anteriores foram reproduzidas.
+
+O código-fonte do professor não foi corrigido.
+Os resultados esperados permanecem fundamentados
+na especificação do Anexo A.
+
+Os detalhes da análise estrutural estão disponíveis
+no arquivo CAIXA-BRANCA.md.
+
+---
+
 
 ## DEF-001 — Prazo incorreto para visitante
 
