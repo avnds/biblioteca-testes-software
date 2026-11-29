@@ -69,4 +69,25 @@ class FilaReservasTest {
         assertEquals(Optional.of("Ana"), fila.proximo());
         assertEquals(Optional.of("Bruno"), fila.proximo());
     }
+
+    @Test
+    void deveLimitarFilaACincoReservasELiberarVagaAoRetirar() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Bruno", TipoUsuario.ALUNO);
+        fila.reservar("Carlos", TipoUsuario.PROFESSOR);
+        fila.reservar("Daniela", TipoUsuario.ALUNO);
+        fila.reservar("Elisa", TipoUsuario.PROFESSOR);
+
+        assertEquals(5, fila.tamanho());
+        assertThrows(IllegalStateException.class,
+                () -> fila.reservar("Felipe", TipoUsuario.ALUNO));
+        assertThrows(IllegalStateException.class,
+                () -> fila.reservar("Gabriela", TipoUsuario.PROFESSOR));
+        assertEquals(5, fila.tamanho());
+
+        assertEquals(Optional.of("Carlos"), fila.proximo());
+        fila.reservar("Felipe", TipoUsuario.ALUNO);
+        assertEquals(5, fila.tamanho());
+    }
 }
