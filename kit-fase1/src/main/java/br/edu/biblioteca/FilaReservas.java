@@ -6,17 +6,25 @@ import java.util.Optional;
 
 public class FilaReservas {
 
-    private final Deque<String> reservas = new ArrayDeque<>();
+    private final Deque<String> professores = new ArrayDeque<>();
+    private final Deque<String> alunos = new ArrayDeque<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        reservas.addLast(usuario);
+        if (tipo == TipoUsuario.PROFESSOR) {
+            professores.addLast(usuario);
+        } else {
+            alunos.addLast(usuario);
+        }
     }
 
     public int tamanho() {
-        return reservas.size();
+        return professores.size() + alunos.size();
     }
 
     public Optional<String> proximo() {
-        return Optional.ofNullable(reservas.pollFirst());
+        if (!professores.isEmpty()) {
+            return Optional.of(professores.removeFirst());
+        }
+        return Optional.ofNullable(alunos.pollFirst());
     }
 }
