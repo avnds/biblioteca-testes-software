@@ -110,4 +110,27 @@ class FilaReservasTest {
         assertEquals(Optional.of("Ana"), fila.proximo());
         assertEquals(Optional.of("Elisa"), fila.proximo());
     }
+
+    @Test
+    void deveConsultarPosicaoNaOrdemAtualDaFila() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Carlos", TipoUsuario.PROFESSOR);
+        fila.reservar("Bruno", TipoUsuario.ALUNO);
+        fila.reservar("Daniela", TipoUsuario.PROFESSOR);
+
+        assertEquals(1, fila.posicao("Carlos"));
+        assertEquals(2, fila.posicao("Daniela"));
+        assertEquals(3, fila.posicao("Ana"));
+        assertEquals(4, fila.posicao("Bruno"));
+        assertEquals(0, fila.posicao("Elisa"));
+
+        assertTrue(fila.cancelar("Daniela"));
+        assertEquals(0, fila.posicao("Daniela"));
+        assertEquals(2, fila.posicao("Ana"));
+        assertEquals(Optional.of("Carlos"), fila.proximo());
+        assertEquals(0, fila.posicao("Carlos"));
+        assertEquals(1, fila.posicao("Ana"));
+        assertEquals(2, fila.posicao("Bruno"));
+    }
 }
