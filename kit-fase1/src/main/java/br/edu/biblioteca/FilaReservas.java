@@ -10,6 +10,9 @@ public class FilaReservas {
     private final Deque<String> alunos = new ArrayDeque<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (tipo == TipoUsuario.VISITANTE) {
+            throw new IllegalStateException("Visitantes nao podem reservar.");
+        }
         if (tipo == TipoUsuario.PROFESSOR) {
             professores.addLast(usuario);
         } else {
