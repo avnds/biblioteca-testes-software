@@ -32,6 +32,10 @@ public class FilaReservas {
         return professores.size() + alunos.size();
     }
 
+    public boolean cancelar(String usuario) {
+        return professores.remove(usuario) || alunos.remove(usuario);
+    }
+
     public Optional<String> proximo() {
         if (!professores.isEmpty()) {
             return Optional.of(professores.removeFirst());
