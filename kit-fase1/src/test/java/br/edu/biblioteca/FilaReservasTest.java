@@ -1,6 +1,9 @@
 package br.edu.biblioteca;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.Optional;
 
@@ -132,5 +135,43 @@ class FilaReservasTest {
         assertEquals(0, fila.posicao("Carlos"));
         assertEquals(1, fila.posicao("Ana"));
         assertEquals(2, fila.posicao("Bruno"));
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t"})
+    void deveRejeitarUsuarioInvalidoAoReservar(String usuario) {
+        FilaReservas fila = new FilaReservas();
+
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar(usuario, TipoUsuario.ALUNO));
+        assertEquals(0, fila.tamanho());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t"})
+    void deveRejeitarUsuarioInvalidoAoCancelar(String usuario) {
+        FilaReservas fila = new FilaReservas();
+
+        assertThrows(IllegalArgumentException.class, () -> fila.cancelar(usuario));
+        assertEquals(0, fila.tamanho());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "\t"})
+    void deveRejeitarUsuarioInvalidoAoConsultarPosicao(String usuario) {
+        FilaReservas fila = new FilaReservas();
+
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(usuario));
+        assertEquals(0, fila.tamanho());
+    }
+
+    @Test
+    void deveRejeitarTipoNuloAoReservar() {
+        FilaReservas fila = new FilaReservas();
+
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar("Ana", null));
+        assertEquals(0, fila.tamanho());
     }
 }
