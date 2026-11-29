@@ -5,7 +5,9 @@ import org.junit.jupiter.api.Test;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FilaReservasTest {
 
@@ -89,5 +91,23 @@ class FilaReservasTest {
         assertEquals(Optional.of("Carlos"), fila.proximo());
         fila.reservar("Felipe", TipoUsuario.ALUNO);
         assertEquals(5, fila.tamanho());
+    }
+
+    @Test
+    void deveCancelarReservasEPreservarAOrdemDasRestantes() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Carlos", TipoUsuario.PROFESSOR);
+        fila.reservar("Bruno", TipoUsuario.ALUNO);
+        fila.reservar("Daniela", TipoUsuario.PROFESSOR);
+        fila.reservar("Elisa", TipoUsuario.ALUNO);
+
+        assertTrue(fila.cancelar("Carlos"));
+        assertTrue(fila.cancelar("Bruno"));
+        assertFalse(fila.cancelar("Carlos"));
+        assertEquals(3, fila.tamanho());
+        assertEquals(Optional.of("Daniela"), fila.proximo());
+        assertEquals(Optional.of("Ana"), fila.proximo());
+        assertEquals(Optional.of("Elisa"), fila.proximo());
     }
 }
