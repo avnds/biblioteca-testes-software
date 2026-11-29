@@ -54,4 +54,19 @@ class FilaReservasTest {
                 () -> fila.reservar("Visitante", TipoUsuario.VISITANTE));
         assertEquals(0, fila.tamanho());
     }
+
+    @Test
+    void deveRejeitarReservaDuplicadaMesmoComOutroTipo() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Bruno", TipoUsuario.ALUNO);
+
+        assertThrows(IllegalStateException.class,
+                () -> fila.reservar("Ana", TipoUsuario.ALUNO));
+        assertThrows(IllegalStateException.class,
+                () -> fila.reservar("Ana", TipoUsuario.PROFESSOR));
+        assertEquals(2, fila.tamanho());
+        assertEquals(Optional.of("Ana"), fila.proximo());
+        assertEquals(Optional.of("Bruno"), fila.proximo());
+    }
 }
